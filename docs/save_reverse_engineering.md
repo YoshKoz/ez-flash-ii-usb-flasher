@@ -5,6 +5,10 @@ EZ-Flash II / EZ-Writer II over USB, despite there being no documented
 "read save" command. This is the narrative behind the `save-read` subcommand
 and the `scratch/` + `tools/` reverse-engineering scripts.
 
+> The probe scripts named throughout this document were removed from the working
+> tree once `save-read` shipped. They remain in git history at commit `c35f0bc`
+> (`git show c35f0bc:scratch/save_dump2.py`).
+
 ---
 
 ## Why it took so long

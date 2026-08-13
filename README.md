@@ -56,51 +56,51 @@ features exist for testing and recovery work, but you should back up first and r
 - **Linux** — may need a udev rule or root for direct USB access.
 - **macOS** — no driver needed, but grant USB permission when prompted.
 
-### Build CLI
+### Build
+
+Both crates share one Cargo workspace, so build from the repo root:
 
 ```console
-cd src/ezwriter-cli
 cargo build --release
 ```
+
+Binaries land in `target/release/`.
 
 ### Detect → Init → Dump
 
 ```console
-# From the src/ezwriter-cli/ directory:
+# Run from src/ezwriter-cli/ so tusbez.bin is in the working directory:
+cd src/ezwriter-cli
 
 # 1. Detect
-./target/release/ezwriter-cli list
+../../target/release/ezwriter-cli list
 
 # 2. Load firmware (if in bootloader mode 0547:2131)
-./target/release/ezwriter-cli firmware-download tusbez.bin
+../../target/release/ezwriter-cli firmware-download tusbez.bin
 
 # 3. Identify cartridge
-./target/release/ezwriter-cli cart-info
+../../target/release/ezwriter-cli cart-info
 
 # 4. Dump ROM + save
-./target/release/ezwriter-cli dump mygame.gba
-./target/release/ezwriter-cli save-read 0 2048 --output mygame.sav
+../../target/release/ezwriter-cli dump mygame.gba
+../../target/release/ezwriter-cli save-read 0 2048 --output mygame.sav
 ```
 
-(Windows: replace `./target/release/ezwriter-cli` with `.\target\release\ezwriter-cli.exe`)
+(Windows: replace `../../target/release/ezwriter-cli` with `..\..\target\release\ezwriter-cli.exe`)
 
 `tusbez.bin` is the original 8051 firmware loaded into Cypress AN2131 RAM.
 Unplugging resets the chip, so firmware must be uploaded on every connection.
 
 ## GUI
 
-Build from `src/ezwriter-gui`:
+Built by the same workspace-root `cargo build --release`.
+
+Run it from `src/ezwriter-gui`, where the loader files live:
 
 ```console
 cd src/ezwriter-gui
-cargo build --release
-```
-
-Run from the same directory (loader files are in `src/ezwriter-gui`):
-
-```console
-./target/release/ezwriter-gui          # Linux/macOS
-target\release\ezwriter-gui.exe       # Windows
+../../target/release/ezwriter-gui         # Linux/macOS
+..\..\target\release\ezwriter-gui.exe     # Windows
 ```
 
 If you move the executable elsewhere, copy `loader_table1.bin` and
