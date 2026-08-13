@@ -1,8 +1,9 @@
 """Test address commands on Windows CLI via pyusb — once per session"""
+
 import sys
+
 sys.path.insert(0, r"C:\Users\yoshi\ezwriter-reverse\src\ezwriter-cli\target\release")
 # Can't import exe. Will just use subprocess
-import subprocess, time
 
 base = r"C:\Users\yoshi\ezwriter-reverse"
 cli = f"{base}\\src\\ezwriter-cli\\target\\release\\ezwriter-cli.exe"

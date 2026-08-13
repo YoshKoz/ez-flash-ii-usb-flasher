@@ -1,0 +1,15 @@
+[flake8]
+max-line-length = 120
+extend-ignore =
+    E203, W503, W504,
+    N802, N803, N806, N816, N817,
+    A002, A003
+exclude = .git,.venv,venv,env,__pycache__,build,dist,node_modules,*.egg-info,.tox,.mypy_cache,.ruff_cache
+per-file-ignores =
+    scratch/analyze_cli.py:E501
+    scratch/analyze_sav.py:E501
+    scratch/home-artifacts/fix_debug.py:E501
+    scratch/home-artifacts/fix_protocol.py:E501
+    scratch/home-artifacts/fix_sleep.py:E501
+
+

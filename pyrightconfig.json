@@ -1,0 +1,20 @@
+{
+  "include": [
+    "."
+  ],
+  "exclude": [
+    "**/node_modules",
+    "**/__pycache__",
+    "**/.venv",
+    "**/venv",
+    "**/build",
+    "**/dist",
+    "**/gopath",
+    "**/vendor"
+  ],
+  "extraPaths": [
+    "src",
+    "."
+  ],
+  "typeCheckingMode": "standard"
+}

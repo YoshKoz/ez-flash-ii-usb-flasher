@@ -44,6 +44,6 @@ fn main() -> Result<()> {
     Ok(())
 }
 """
-with open(r'C:\Users\yoshi\diag_save\src\main.rs', 'w') as f:
+with open(r"C:\Users\yoshi\diag_save\src\main.rs", "w") as f:
     f.write(text)
 print("OK")
