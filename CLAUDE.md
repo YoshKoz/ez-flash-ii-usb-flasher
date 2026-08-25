@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Two independent Rust crates for the EZ-Writer II / EZ-Flash II GBA cartridge flasher. Both live under `src/` with no shared workspace — build each separately.
+Two Rust crates for the EZ-Writer II / EZ-Flash II GBA cartridge flasher, joined by a Cargo workspace at the repo root.
 
 | Crate | Path | Purpose |
 |-------|------|---------|
@@ -14,18 +14,17 @@ Two independent Rust crates for the EZ-Writer II / EZ-Flash II GBA cartridge fla
 ## Build & run
 
 ```console
-# CLI
-cd src/ezwriter-cli
+# Both crates, from the repo root
 cargo build --release
 .\target\release\ezwriter-cli.exe list
-
-# GUI
-cd src/ezwriter-gui
-cargo build --release
 .\target\release\ezwriter-gui.exe
 ```
 
-No workspace — run `cargo` from inside each crate dir. No tests exist yet.
+Build artifacts land in the workspace-root `target/`, not per-crate. CI runs
+`cargo fmt --check`, `cargo clippy -- -D warnings`, and `cargo test`.
+
+The GUI resolves `loader_table1.bin` / `loader_table2.bin` at runtime, so run it
+from `src/ezwriter-gui/` or copy those two files next to the executable.
 
 ## Architecture
 
@@ -70,4 +69,6 @@ WinUSB must be installed via Zadig before any USB communication works. The `driv
 
 - `docs/protocol_notes.md` — full USB protocol reverse-engineering notes
 - `docs/original_driver_analysis.md` — Windows XP driver analysis
-- `src/*.py` — historical reverse-engineering probes, not production code
+- `docs/save_reverse_engineering.md` — how `save-read` was derived
+
+The Python probe scripts these docs cite were removed once the Rust tools shipped; they live in git history at commit `c35f0bc`.

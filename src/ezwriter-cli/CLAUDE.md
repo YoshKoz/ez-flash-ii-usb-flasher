@@ -7,11 +7,11 @@ See parent `CLAUDE.md` at `C:\Development\ez-flash-ii-usb-flasher\CLAUDE.md` for
 ## Build & run
 
 ```console
-cargo build --release
+cargo build --release -p ezwriter-cli
 .\target\release\ezwriter-cli.exe list
 ```
 
-No workspace — must run `cargo` from this dir. No tests.
+Part of the root Cargo workspace; `target/` is at the repo root.
 
 Firmware files (`tusbez.bin`, `loader_table1.bin`, `loader_table2.bin`) are present in this crate root (CWD when running). `firmware-download` and `init-exact` require them.
 
