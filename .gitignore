@@ -23,3 +23,7 @@ banners/
 # Goomba loader lives in firmware/ (see docs/gb_gbc_support.md); only ignore
 # stray copies at the repo root.
 /goomba.gba
+
+# Third-party page copies used during research; not ours to redistribute.
+docs/research/
+*.lst

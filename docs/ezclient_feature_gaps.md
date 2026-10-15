@@ -288,34 +288,20 @@ the GB logo fragment `CE ED 66 66` at `0xc14`, so it validates a GB header), or
 driving FluBBa's packer to produce a reference image and diffing it. That
 remains open.
 
-## Dumping an original Game Boy cartridge is not possible with this hardware
+## Dumping an original Game Boy cartridge
 
-Tested with a real Pokemon Yellow cartridge in the writer's slot:
+EZClient never had this feature, and the vendor firmware cannot do it: through
+`cart-read` a GB cartridge only returns a ramp that tracks the address
+(`00 20 40 60 ...`). A GB cart puts its data on pins 22-29 (GBA A16-23), which
+the vendor firmware never samples.
 
-```
-cart-info -> Title: @  Code: @  Maker: @
-cart-read -> 0x000000: 00 00 00 00 ...   (chunk 0)
-              0x000040: 20 00 20 00 ...
-              0x000080: 40 00 40 00 ...
-              0x0000C0: 60 00 60 00 ...
-```
-
-The value tracks the **address** in steps of `0x20` across 64-byte chunks. Over
-8192 sampled bytes there are only six distinct values (`00 20 40 60 80 a0`) —
-a floating/synthetic bus, not a ROM. Reading at `0x10000` and `0x100000` gives
-the same ramp.
-
-That is expected. The EZ-Writer drives the **GBA** cartridge bus. A GB/GBC cart
-is a different interface: 5 V rather than 3.3 V, MBC banking rather than a flat
-address bus, and a GBA only talks to one after its own SoC switches into GBC
-mode — which an external writer has no way to do. EZClient never had this
-feature either.
-
-Backing up GB/GBC cartridges needs a dedicated dumper: GBxCart RW, Epilogue
-GB Operator, or a BennVenn Joey. See the
-[NDEVR backup guide](https://ndevr.org/backup-game-boy-games/#dump) and the
-[Provenance ripping notes](https://wiki.provenance-emu.com/using-provenance/roms/ripping-roms).
-
+It does work with a small custom 8051 program loaded over the vendor `0xA0`
+request, which drives the GB bus directly. On an unmodified writer at 3.3 V this
+dumped a full Pokemon Yellow ROM (1 MB, header and global checksum OK). Still
+open: battery-backed SRAM reads (they need the cart at 5 V), the GB Camera (it
+also needs cart pin 2 pulled low), and a stable MBC5 multi-bank dump of Pokemon
+Crystal. Details and pin map: `docs/gb_cart_reading_research.md`; prototype
+tools: `tools/gb-read-test/`.
 ## GoldenFinger / Password
 
 `data\*.cht` is a cheat database keyed by a numeric id. Out of scope for the

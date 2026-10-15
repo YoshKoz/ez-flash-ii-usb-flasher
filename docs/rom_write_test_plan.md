@@ -3,7 +3,7 @@
 Scope: prove `write-rom` / `erase` work against a real, writeable EZ-Flash II
 cartridge, using the protocol in `docs/firmware_re_rom_write.md`.
 
-**Status: not yet run.** Nothing in this repo has written to a cartridge.
+**Status: done for v0.2.0.** Full-cartridge writes of 256 KB, 512 KB, 1.45 MB and 16 MB were burned and verified; see the v0.2.0 checklist in `RELEASE.md`.
 
 ## Preconditions
 

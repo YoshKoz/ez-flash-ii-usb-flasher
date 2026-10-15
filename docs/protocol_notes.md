@@ -199,6 +199,10 @@ The 24-bit bus addresses used by 0x19/0x1A correspond to GBA addresses.
 ## Save Access Protocol (Hypothesized)
 
 ### Problem
+
+> **Resolved.** Kept for history; the working save protocol is in
+> `docs/save_reverse_engineering.md`.
+
 The current `save-read` sends: `[0x14, suffix, 0x00]` then `[0x02, addr, suffix]`. The address parameter is **ignored** — all reads return the same 128-byte pattern.
 
 ### Possible causes to test
@@ -323,11 +327,11 @@ For ROM reads (cmd=0x01).
 - [x] Confirm basic command format (cmd byte + params)
 - [x] Implement ROM dumping (cmd 0x01)
 - [x] Identify save commands (0x14 + 0x02)
-- [ ] Fix save read (address ignored — determine correct address format)
-- [ ] Capture USB traffic with USBPcap in XP VM
+- [x] Fix save read (see `docs/save_reverse_engineering.md`)
+- [x] Capture USB traffic with USBPcap (EZ Client 3.26, Win7 x86 VM)
 - [ ] Full disassembly of tusbez.bin
 - [ ] Implement save write verify
-- [ ] Implement ROM writing
+- [x] Implement ROM writing (v0.2.0)
 
 ## Summary
 
