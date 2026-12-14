@@ -211,8 +211,7 @@ The current `save-read` sends: `[0x14, suffix, 0x00]` then `[0x02, addr, suffix]
 
 ### Proposed test strategies
 
-The probe harness `tools/save_probe.py` (removed; in git history at `c35f0bc`)
-tested all these strategies:
+The tool `tools/save_probe.py` (removed post-investigation, see `docs/save_reverse_engineering.md`) tested all these strategies:
 
 | # | Strategy | Expected if correct |
 |---|----------|-------------------|

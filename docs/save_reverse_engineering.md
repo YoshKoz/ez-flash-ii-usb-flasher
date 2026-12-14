@@ -5,9 +5,9 @@ EZ-Flash II / EZ-Writer II over USB, despite there being no documented
 "read save" command. This is the narrative behind the `save-read` subcommand
 and the `scratch/` + `tools/` reverse-engineering scripts.
 
-> The probe scripts named throughout this document were removed from the working
-> tree once `save-read` shipped. They remain in git history at commit `c35f0bc`
-> (`git show c35f0bc:scratch/save_dump2.py`).
+> **Note:** the `scratch/`, `tools/`, and root `disasm_*.py` scripts referenced
+> below have since been removed — their findings are fully absorbed into
+> `src/ezwriter-cli`'s `save-read` command.
 
 ---
 
@@ -174,16 +174,12 @@ it went into Rust.
 **`scratch/save_dump.py`** — the canonical FLASH read recipe:
 
 ```python
-sel(0x66)  # cmd 0x14: select FLASH handler
-
-
+sel(0x66)                       # cmd 0x14: select FLASH handler
 def read_chunk(off):
-    drain(60)  # clear stale EP2  (Problem 3)
-    w([0x02, lo, mid, bank, 0x66])  # select chip + bank + flash-ready
-    w([0x03, lo, mid, 0, 0])  # stream 64 bytes at 16-bit addr
+    drain(60)                   # clear stale EP2  (Problem 3)
+    w([0x02, lo, mid, bank, 0x66])   # select chip + bank + flash-ready
+    w([0x03, lo, mid, 0, 0])         # stream 64 bytes at 16-bit addr
     return r(64)
-
-
 # 2048 chunks × 64 = 128KB, checks for Gen3 signature 25 20 01 08
 ```
 
@@ -193,11 +189,11 @@ bank-switch command sequence** (`AA→2AAA:55→5555:B0→0000:bank`) to page be
 the two 64KB banks, then reads each:
 
 ```python
-for bk in (0, 1):
-    bank_switch(bk)  # AA / 55 / B0 / bank   ← classic Atmel/SST unlock
+for bk in (0,1):
+    bank_switch(bk)             # AA / 55 / B0 / bank   ← classic Atmel/SST unlock
     for off in range(0, 0x10000, 64):
         out += read64(off)
-flash_reset()  # AA / 55 / F0  → leave read-array mode
+flash_reset()                   # AA / 55 / F0  → leave read-array mode
 ```
 
 It also **validates** the dump: parses the 14 Gen-3 save sections, checks their
