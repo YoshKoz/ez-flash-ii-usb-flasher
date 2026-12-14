@@ -2,5 +2,6 @@
 members = [
     "src/ezwriter-cli",
     "src/ezwriter-gui",
+    "src/ezwriter-bridge",
 ]
 resolver = "2"

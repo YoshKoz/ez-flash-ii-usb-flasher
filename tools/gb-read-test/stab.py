@@ -14,7 +14,7 @@ def tolerant(f):
                 return f(*a)
             except usb.core.USBError:
                 time.sleep(0.5)
-                d = usb.core.find(idVendor=0x0548, idProduct=0x1005)
+                d = gbrun.find_any()
                 if d is not None:
                     dev = d
         raise SystemExit('usb keeps failing')

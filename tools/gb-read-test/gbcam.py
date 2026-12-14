@@ -15,7 +15,7 @@ def reconnect():
     global dev
     for _ in range(40):
         time.sleep(0.25)
-        d = usb.core.find(idVendor=0x0548, idProduct=0x1005)
+        d = gbrun.find_any()
         if d is not None:
             dev = d
             stats['reconnects'] += 1

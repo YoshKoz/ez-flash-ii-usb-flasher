@@ -27,3 +27,7 @@ banners/
 # Third-party page copies used during research; not ours to redistribute.
 docs/research/
 *.lst
+
+# WinUI build output
+src/ezwriter-winui/bin/
+src/ezwriter-winui/obj/

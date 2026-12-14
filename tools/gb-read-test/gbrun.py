@@ -3,10 +3,13 @@ import sys, time, usb.core, usb.util
 CPUCS = 0x7F92
 
 
+def find_any():
+    # 0547:2131 after a bus reset once gbboot has cleared RENUM
+    return usb.core.find(idVendor=0x0548, idProduct=0x1005) or usb.core.find(idVendor=0x0547, idProduct=0x2131)
+
+
 def find():
-    dev = usb.core.find(idVendor=0x0548, idProduct=0x1005)
-    if dev is None:
-        dev = usb.core.find(idVendor=0x0547, idProduct=0x2131)
+    dev = find_any()
     if dev is None:
         raise SystemExit('EZ-Writer not found')
     return dev

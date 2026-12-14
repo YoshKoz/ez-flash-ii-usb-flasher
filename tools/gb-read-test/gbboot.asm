@@ -6,6 +6,11 @@ start:
         movx    a,@dptr
         inc     a
         movx    @dptr,a
+        ; clear USBCS.RENUM: vendor fw set it, and nothing here services EP0
+        mov     dptr,#0x7FD6
+        movx    a,@dptr
+        anl     a,#0xFD
+        movx    @dptr,a
         mov     dptr,#0x7F98
         mov     a,#0x7F
         movx    @dptr,a

@@ -237,3 +237,12 @@ Geen enkele variant toont het Nintendo-logo. De cartridge stuurt in geen enkele 
 - 3,3 V op een 5 V-cartridge kan de cartridge beschadigen.
 - Poorten aansturen zonder kloppende pin-map kan bus-conflicten geven op de writer.
 - Firmware in RAM laden is omkeerbaar (uitpluggen wist het).
+
+## Waarom het eigen 8051-programma ~2x/min herstart (Ghidra, 2026-10-15)
+
+- Vendor-firmware (`tusbez.bin` + `loader_table2.bin`) is gebouwd op de Cypress EZ-USB Frameworks: `0x0F32` main-loop, `0x0C41` SetupCommand (standaard EP0-requests), `0x1553` EZUSB_Discon.
+- `0x1553` zet in USBCS (`0x7FD6`) **RENUM=1** en reconnect (DISCON, 1500 ms wachten). Vanaf dan beantwoordt de USB-core geen standaard EP0-requests meer zelf: de 8051 moet dat doen.
+- Ons GB-programma (`gbboot.asm`) vervangt die firmware maar zet nergens USBCS terug en heeft geen EP0-handler. Alleen `0xA0` (altijd door de core afgehandeld) werkt nog.
+- Gevolg (INFERRED): elke standaard request van Windows/WinUSB loopt vast -> host reset de poort -> device valt kort weg. Past bij "device drops briefly".
+- Te testen: aan het begin van `start` RENUM wissen (`USBCS &= ~0x02`), zodat de core standaard requests weer zelf beantwoordt. Let op: na een bus-reset meldt het device zich dan als `0547:2131`; `reconnect()` in `gbdump2.py` zoekt alleen `0548:1005`.
+- Ghidra-project met benaamde functies: `C:\Tools\RE\ezflash-runtime\EZRuntime.gpr` (decompile: `tusbez_runtime.c` ernaast). Commandtabel op `0x0736` komt exact overeen met `docs/firmware_re_rom_write.md`; geen verborgen commando's.

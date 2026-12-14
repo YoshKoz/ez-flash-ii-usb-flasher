@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <RootNamespace>EzWriter</RootNamespace>
+    <AssemblyName>EzWriter</AssemblyName>
+    <Version>0.2.1</Version>
+    <Platforms>x64</Platforms>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <SelfContained>true</SelfContained>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableMsixTooling>false</EnableMsixTooling>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <RepoRoot>$(MSBuildThisFileDirectory)..\..\</RepoRoot>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.251106002" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.4654" />
+  </ItemGroup>
+
+  <!-- All hardware logic lives in the Rust bridge; ship it and the firmware assets beside the app. -->
+  <Target Name="BuildBridge" BeforeTargets="BeforeBuild">
+    <Exec Command="cargo build --release -p ezwriter-bridge" WorkingDirectory="$(RepoRoot)" />
+  </Target>
+
+  <ItemGroup>
+    <Content Include="$(RepoRoot)target\release\ezwriter-bridge.exe" Link="ezwriter-bridge.exe" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(RepoRoot)firmware\loader_table1.bin" Link="loader_table1.bin" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(RepoRoot)firmware\loader_table2.bin" Link="loader_table2.bin" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(RepoRoot)firmware\goomba.gba" Link="goomba.gba" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

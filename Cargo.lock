@@ -1148,6 +1148,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "ezwriter-bridge"
+version = "0.2.1"
+dependencies = [
+ "anyhow",
+ "lzo",
+ "png 0.17.16",
+ "rusb",
+ "serde_json",
+]
+
+[[package]]
 name = "ezwriter-cli"
 version = "0.2.1"
 dependencies = [
