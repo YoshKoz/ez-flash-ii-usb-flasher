@@ -1869,7 +1869,10 @@ fn decode_png_rgba(bytes: &[u8]) -> Result<Banner> {
     let mut decoder = png::Decoder::new(std::io::Cursor::new(bytes));
     decoder.set_transformations(png::Transformations::EXPAND);
     let mut reader = decoder.read_info()?;
-    let mut buf = vec![0u8; reader.output_buffer_size()];
+    let buf_size = reader
+        .output_buffer_size()
+        .context("png output buffer size missing")?;
+    let mut buf = vec![0u8; buf_size];
     let info = reader.next_frame(&mut buf)?;
     let data = &buf[..info.buffer_size()];
     let rgba = match info.color_type {

@@ -246,8 +246,7 @@ pub fn window_button(ui: &mut egui::Ui, glyph: &str, name: &str, is_close: bool)
     if hovered {
         ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
     }
-    response
-        .widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, ui.is_enabled(), name));
+    response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, ui.is_enabled(), name));
     response.on_hover_text(name)
 }
 
@@ -262,9 +261,8 @@ impl IconButtonExt for egui::Ui {
         let response = self.button(icon_text(glyph, text));
         // The glyph lives in a private-use area, so leaving it in the accessible
         // name makes a screen reader announce nonsense. Publish the caption.
-        response.widget_info(|| {
-            egui::WidgetInfo::labeled(egui::WidgetType::Button, self.is_enabled(), text)
-        });
+        response
+            .widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, self.is_enabled(), text));
         response
     }
 }
@@ -310,8 +308,7 @@ pub fn tool_button(ui: &mut egui::Ui, glyph: &str, caption: &str, tooltip: &str)
     // The caption is painted rather than laid out, so the widget has no text of
     // its own. Publish it as the accessible name: screen readers need it, and so
     // does any accessibility-tree driven automation.
-    response.widget_info(|| {
-        egui::WidgetInfo::labeled(egui::WidgetType::Button, ui.is_enabled(), caption)
-    });
+    response
+        .widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, ui.is_enabled(), caption));
     response.on_hover_text(tooltip)
 }

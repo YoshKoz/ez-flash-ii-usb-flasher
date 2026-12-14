@@ -551,7 +551,7 @@ impl EzWriterApp {
         let drag_rect = egui::Rect::from_min_max(r.min, egui::pos2(r.right() - 150.0, r.bottom()));
         let resp = ui.interact(
             drag_rect,
-            egui::Id::new("titlebar_drag"),
+            ui.make_persistent_id("titlebar_drag"),
             egui::Sense::click_and_drag(),
         );
         if resp.dragged() {
@@ -624,7 +624,7 @@ impl EzWriterApp {
         for (rect, dir) in edges {
             let resp = ui.interact(
                 rect,
-                egui::Id::new(("resize", dir as u8)),
+                ui.make_persistent_id(("resize", dir as u8)),
                 egui::Sense::drag(),
             );
             if resp.drag_started() {
